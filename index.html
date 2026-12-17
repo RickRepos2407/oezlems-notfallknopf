@@ -8,7 +8,7 @@
   <meta name="description" content="Heidi, der Delfin, ist mit einer Portion Gute Laune für dich da.">
   <meta property="og:title" content="Özlems Notfallknopf">
   <meta property="og:description" content="Heidi, der Delfin, ist mit einer Portion Gute Laune für dich da.">
-  <meta property="og:image" content="https://rickrepos2407.github.io/oezlems-notfallknopf/heidi.png">
+  <meta property="og:image" content="https://rickrepos2407.github.io/oezlems-notfallknopf/HEIDI.jpeg">
   <style>
     :root {
       color-scheme: light;
@@ -197,11 +197,56 @@
     .home-avatar {
       position: absolute;
       z-index: 3;
-      bottom: 87px;
-      left: 27%;
-      width: 142px;
-      height: 142px;
+      bottom: 102px;
+      left: 23%;
+      width: 190px;
+      height: 140px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #e9dfd3;
+      box-shadow: 0 7px 22px #17152544;
       transform: rotate(-7deg);
+    }
+
+    .home-avatar .avatar-image {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 140px;
+      height: 187px;
+      border: 0;
+      border-radius: 0;
+      object-fit: cover;
+      background: #e9dfd3;
+      transform: translate(-50%, -50%) rotate(-90deg);
+      animation: sleeping-breathe 2.8s ease-in-out infinite;
+    }
+
+    .sleep-mask {
+      position: absolute;
+      z-index: 6;
+      top: 12%;
+      left: 37%;
+      width: 8%;
+      min-width: 25px;
+      max-width: 32px;
+      height: 33%;
+      min-height: 42px;
+      max-height: 80px;
+      border: 3px solid #fff4e8;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f8b8ce, #cd8eb4);
+      box-shadow: 0 3px 8px #412d5144;
+      transform: rotate(-8deg);
+    }
+
+    .sleep-mask::after {
+      content: "✦";
+      position: absolute;
+      top: 27%;
+      left: 27%;
+      color: #fffaf1;
+      font-size: .75rem;
     }
 
     .blanket {
@@ -214,6 +259,10 @@
       border-radius: 58% 42% 18px 20px;
       background: linear-gradient(145deg, #a9a0db, #756fae);
       box-shadow: inset 0 -11px #625d96, 0 5px 10px #382e5140;
+    }
+
+    .home:not(.running) .blanket {
+      animation: blanket-breathe 2.8s ease-in-out infinite;
     }
 
     .blanket::after {
@@ -234,8 +283,9 @@
       height: 100%;
       border: 5px solid #fff9f0;
       border-radius: 50%;
-      object-fit: contain;
-      background: #d7f4f3;
+      object-fit: cover;
+      object-position: center 34%;
+      background: #e9dfd3;
       box-shadow: 0 7px 22px #17152544;
     }
 
@@ -254,16 +304,16 @@
     .zzz {
       position: absolute;
       z-index: 5;
-      top: 14px;
-      right: 13%;
+      top: 4px;
+      left: 36%;
       color: #fff5cd;
       font-size: 1.7rem;
       font-weight: 900;
       animation: zzz-float 2.2s ease-in-out infinite;
     }
 
-    .zzz:nth-child(2) { top: 49px; right: 7%; animation-delay: .6s; font-size: 1.25rem; }
-    .zzz:nth-child(3) { top: 72px; right: 17%; animation-delay: 1.1s; font-size: .95rem; }
+    .zzz-two { top: 35px; left: 30%; animation-delay: .6s; font-size: 1.25rem; }
+    .zzz-three { top: 55px; left: 44%; animation-delay: 1.1s; font-size: .95rem; }
 
     .scare-mark {
       position: absolute;
@@ -617,6 +667,14 @@
     /* Bewegungen */
     @keyframes twinkle { to { opacity: .58; } }
     @keyframes bed-snooze { 50% { transform: translateY(-3px) rotate(.3deg); } }
+    @keyframes sleeping-breathe {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-90deg) scale(1); }
+      50% { transform: translate(-50%, -50%) rotate(-90deg) scale(1.025); }
+    }
+    @keyframes blanket-breathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
     @keyframes zzz-float {
       0% { opacity: 0; transform: translate(0, 10px) scale(.7); }
       30% { opacity: 1; }
@@ -652,7 +710,8 @@
       .screen { padding: 76px 15px 25px; }
       .moon { top: 8%; left: 7%; width: 56px; }
       .bed { height: 215px; }
-      .home-avatar { width: 118px; height: 118px; bottom: 86px; }
+      .home-avatar { width: 190px; height: 140px; bottom: 90px; left: 20%; }
+      .sleep-mask { top: 12%; left: 44%; width: 10%; height: 36%; }
       .pillow { bottom: 108px; width: 105px; height: 57px; }
       .mattress { bottom: 62px; height: 94px; }
       .blanket { bottom: 60px; height: 83px; }
@@ -693,13 +752,14 @@
           <div class="mattress"></div>
           <div class="pillow"></div>
           <div class="home-avatar">
-            <img class="avatar-image" src="./heidi.svg" alt="Heidi, der Delfin, schläft im Bett">
+            <img class="avatar-image" src="./HEIDI.jpeg" alt="Heidi, der Delfin, schläft im Bett">
             <div class="fallback" hidden aria-label="Niedlicher Ersatz-Delfin">🐬</div>
           </div>
           <div class="blanket"></div>
+          <span class="sleep-mask" aria-hidden="true"></span>
           <span class="zzz" aria-hidden="true">Z</span>
-          <span class="zzz" aria-hidden="true">z</span>
-          <span class="zzz" aria-hidden="true">z</span>
+          <span class="zzz zzz-two" aria-hidden="true">z</span>
+          <span class="zzz zzz-three" aria-hidden="true">z</span>
           <span class="scare-mark" aria-hidden="true">!</span>
           <span class="dust" aria-hidden="true">☁️</span>
           <span class="dust dust-two" aria-hidden="true">☁️</span>
@@ -732,7 +792,7 @@
           <div class="prop prop-balloons" aria-hidden="true">💗💛💜</div>
 
           <div class="actor">
-            <img class="avatar-image" src="./heidi.svg" alt="Heidi, der Delfin, muntert dich auf">
+            <img class="avatar-image" src="./HEIDI.jpeg" alt="Heidi, der Delfin, muntert dich auf">
             <div class="fallback" hidden aria-label="Niedlicher Ersatz-Delfin">🐬</div>
           </div>
           <div class="particles" id="particles" aria-hidden="true"></div>
