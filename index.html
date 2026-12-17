@@ -647,10 +647,30 @@
         { id: "rainbow", title: "Ein Regenbogen-Sprint", message: "Du bringst Farbe in die Welt – mehr, als du vielleicht ahnst. 🌈", effect: "sparkles" },
         { id: "star", title: "Ein Stern für dich", message: "Du musst nicht perfekt sein, um zu leuchten. ⭐", effect: "sparkles" },
         { id: "medal", title: "Die Goldmedaille geht an …", message: "An dich! Dafür, dass du weitermachst – und einfach du bist. 🏅", effect: "confetti" },
-        { id: "balloons", title: "Herzpost unterwegs!", message: "Kleiner Reminder: Du bist wichtig, und du wirst sehr geschätzt. 💛", effect: "hearts" }
+        { id: "balloons", title: "Herzpost unterwegs!", message: "Kleiner Reminder: Du bist wichtig, und du wirst sehr geschätzt. 💛", effect: "hearts" },
+        { id: "bubbles", title: "Du darfst kurz durchatmen", message: "Ein tiefer Atemzug ist schon ein guter Anfang. Du musst gerade gar nichts beweisen. 🌿", effect: "bubbles" },
+        { id: "sun", title: "Ein bisschen Sonnenschein für dich", message: "Selbst wenn heute Wolken da sind, geht dein Licht nicht verloren. ☀️", effect: "sparkles" },
+        { id: "rainbow", title: "Dein Tempo ist genau richtig", message: "Es gibt keinen falschen Weg, wenn du Schritt für Schritt weitergehst. 🌈", effect: "sparkles" },
+        { id: "star", title: "Du bist ein kleines Wunder", message: "Die Welt wäre ohne deine ganz eigene Art nicht dieselbe. ✨", effect: "sparkles" },
+        { id: "medal", title: "Applaus für deinen Mut", message: "Auch wenn es sich klein anfühlt: Weitermachen ist mutig. 🏅", effect: "confetti" },
+        { id: "hug", title: "Heidi glaubt an dich", message: "Und falls du es heute selbst nicht spürst: Du bist stärker als dieser Moment. 🤗", effect: "hearts" },
+        { id: "mug", title: "Pause mit Extra-Güte", message: "Du darfst kurz ausruhen. Pausen gehören zum Vorankommen. ☕", effect: "sparkles" },
+        { id: "party", title: "Heute feiern wir dich", message: "Nicht für eine Leistung, sondern einfach, weil du du bist. 🎉", effect: "confetti" },
+        { id: "peony", title: "Du machst Dinge schöner", message: "Mit deiner Art bringst du Wärme in die kleinen Momente. 🌸", effect: "hearts" },
+        { id: "letter", title: "Ein Brief an dein Zukunfts-Ich", message: "Du wirst stolz auf dich sein, dass du es heute versucht hast. 💌", effect: "hearts" },
+        { id: "balloons", title: "Liebespost für Özlem", message: "Heidi wollte dir sagen: Du bist liebenswert, genau so wie du bist. 💛", effect: "hearts" },
+        { id: "party", title: "Mini-Feier, große Gefühle", message: "Jeder kleine Schritt verdient ein kleines Hurra. Heute ist deins! 🎊", effect: "confetti" },
+        { id: "bubbles", title: "Ein kleiner Reset-Knopf", message: "Du darfst neu anfangen – auch mitten am Tag. Ein Schritt nach dem anderen. 🫧", effect: "bubbles" },
+        { id: "sun", title: "Dein Lächeln zählt", message: "Dein Lächeln macht die Welt ein kleines Stück freundlicher. ☀️", effect: "sparkles" },
+        { id: "star", title: "Ein Stern nur für dich", message: "Du musst nicht alles schaffen, um stolz auf dich sein zu dürfen. ⭐", effect: "sparkles" },
+        { id: "hug", title: "Eine Umarmung ohne Eile", message: "Lass die Schultern sinken. Für diesen Moment darfst du einfach sein. 💗", effect: "hearts" },
+        { id: "rainbow", title: "Nach Regen kommt Farbe", message: "Auch schwierige Kapitel bleiben nicht für immer dieselben. 🌈", effect: "sparkles" },
+        { id: "medal", title: "Du hast schon so viel geschafft", message: "Vergiss nicht, wie viel du bereits gemeistert hast. Das zählt. 🏆", effect: "confetti" },
+        { id: "balloons", title: "Ein liebevoller Reminder", message: "Du bist wichtig. Heute, morgen und an jedem gewöhnlichen Tag. 💜", effect: "hearts" }
       ];
 
       let previousScene = -1;
+      let previousAct = "";
       let soundOn = false;
       let audioContext = null;
 
@@ -724,13 +744,15 @@
       }
 
       function showEncouragement() {
-        let index;
-        do {
-          index = Math.floor(Math.random() * scenes.length);
-        } while (scenes.length > 1 && index === previousScene);
+        const choices = scenes.reduce((available, scene, index) => {
+          if (index !== previousScene && scene.id !== previousAct) available.push(index);
+          return available;
+        }, []);
+        const index = choices[Math.floor(Math.random() * choices.length)];
 
         previousScene = index;
         const scene = scenes[index];
+        previousAct = scene.id;
         stage.dataset.act = scene.id;
         document.getElementById("stageTitle").textContent = scene.title;
         stageMessage.textContent = scene.message;
