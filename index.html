@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#29243e">
+  <meta name="theme-color" content="#f6dfec">
   <title>Özlems Notfallknopf</title>
   <meta name="description" content="Heidi, der Delfin, ist mit einer Portion Gute Laune für dich da.">
   <meta property="og:title" content="Özlems Notfallknopf">
@@ -53,79 +53,37 @@
       z-index: 20;
       top: 16px;
       right: 16px;
-      border: 1px solid #ffffff85;
+      border: 1px solid #76637c55;
       border-radius: 999px;
       padding: 10px 15px;
-      color: white;
-      background: #ffffff20;
+      color: #514460;
+      background: #fff9f0d9;
       backdrop-filter: blur(8px);
       cursor: pointer;
     }
 
-    .sound-toggle:hover { background: #ffffff35; }
+    .sound-toggle:hover { background: #fff; }
     .sound-toggle:focus-visible, button:focus-visible {
       outline: 3px solid #ffdc72;
       outline-offset: 4px;
     }
 
-    /* Nacht und Schlafzimmer */
+    /* Freundliche Willkommensseite */
     .home {
       isolation: isolate;
-      color: #fff4e9;
+      color: #493d58;
       background:
-        radial-gradient(ellipse at 50% 100%, #574762 0, transparent 48%),
-        linear-gradient(180deg, #211f38 0%, #34304e 65%, #62516a 100%);
-    }
-
-    .night-sky {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .moon {
-      position: absolute;
-      top: 9%;
-      left: 13%;
-      width: 76px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: #fff2c8;
-      box-shadow: 0 0 35px #fff2c870, 0 0 100px #fff2c82e;
-    }
-
-    .moon::after {
-      content: "";
-      position: absolute;
-      top: -8px;
-      right: -14px;
-      width: 70px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: #29243e;
-    }
-
-    .stars {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(2px 2px at 23% 17%, #fff 98%, transparent),
-        radial-gradient(2px 2px at 42% 12%, #ffe9ab 98%, transparent),
-        radial-gradient(1.5px 1.5px at 65% 20%, #fff 98%, transparent),
-        radial-gradient(2px 2px at 83% 13%, #fff 98%, transparent),
-        radial-gradient(1.5px 1.5px at 91% 33%, #ffe9ab 98%, transparent),
-        radial-gradient(2px 2px at 9% 37%, #fff 98%, transparent),
-        radial-gradient(1.5px 1.5px at 35% 31%, #fff 98%, transparent),
-        radial-gradient(2px 2px at 73% 41%, #fff 98%, transparent);
-      animation: twinkle 3s ease-in-out infinite alternate;
+        radial-gradient(ellipse at 16% 18%, #fff8cc 0, transparent 30%),
+        radial-gradient(ellipse at 90% 84%, #d1edff 0, transparent 42%),
+        linear-gradient(135deg, #fff1dd 0%, #f7dcea 55%, #e7e5ff 100%);
     }
 
     .home-content {
-      width: min(760px, 100%);
+      width: min(820px, 100%);
       text-align: center;
     }
+
+    .home .eyebrow { color: #93649d; }
 
     .eyebrow {
       margin: 0 0 8px;
@@ -143,138 +101,81 @@
       text-wrap: balance;
     }
 
+    .home h1 {
+      color: #463651;
+      font-size: clamp(3rem, 9vw, 5.25rem);
+    }
+
     .home-intro {
       margin: 12px 0 22px;
-      color: #f2e7ec;
+      color: #65566d;
       font-size: clamp(1rem, 2.5vw, 1.18rem);
     }
 
-    .bed {
+    .welcome-card {
       position: relative;
-      width: min(480px, 92vw);
-      height: 245px;
-      margin: 0 auto 20px;
-      animation: bed-snooze 3.2s ease-in-out infinite;
-    }
-
-    .bed-frame {
-      position: absolute;
-      right: 2%;
-      bottom: 8px;
-      left: 2%;
-      height: 72px;
-      border: 8px solid #79586b;
-      border-top: 0;
-      border-radius: 0 0 25px 25px;
-      background: linear-gradient(90deg, #9e7180, #725063);
-      box-shadow: 0 18px 25px #17152555;
-    }
-
-    .mattress {
-      position: absolute;
-      right: 5%;
-      bottom: 64px;
-      left: 5%;
-      height: 102px;
-      border-radius: 48% 48% 16px 16px;
-      background: #fff2e4;
-      box-shadow: inset 0 -12px #ead6d3;
-    }
-
-    .pillow {
-      position: absolute;
-      z-index: 2;
-      bottom: 111px;
-      left: 12%;
-      width: 130px;
-      height: 65px;
-      border-radius: 50% 45% 28% 32%;
-      background: #f7c7d4;
-      transform: rotate(-6deg);
-      box-shadow: inset 0 -7px #e6aabd;
-    }
-
-    .home-avatar {
-      position: absolute;
-      z-index: 3;
-      bottom: 102px;
-      left: 23%;
-      width: 190px;
-      height: 140px;
+      display: grid;
+      width: min(560px, 92vw);
+      min-height: 325px;
+      margin: 25px auto 22px;
+      place-items: center;
+      gap: 10px;
       overflow: hidden;
-      border-radius: 50%;
-      background: #e9dfd3;
-      box-shadow: 0 7px 22px #17152544;
-      transform: rotate(-7deg);
+      border: 1px solid #fff;
+      border-radius: 40px;
+      background:
+        radial-gradient(circle at 50% 42%, #fff 0, #fff9e8d9 48%, #f8cfe1a8 100%);
+      box-shadow: 0 18px 45px #6c547529, inset 0 0 35px #ffffffa6;
     }
 
-    .home-avatar .avatar-image {
+    .welcome-card::before,
+    .welcome-card::after {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 140px;
-      height: 187px;
-      border: 0;
-      border-radius: 0;
-      object-fit: cover;
-      background: #e9dfd3;
-      transform: translate(-50%, -50%) rotate(-90deg);
-      animation: sleeping-breathe 2.8s ease-in-out infinite;
+      color: #e5a5bf;
+      pointer-events: none;
     }
 
-    .sleep-mask {
-      position: absolute;
-      z-index: 6;
-      top: 12%;
-      left: 37%;
-      width: 8%;
-      min-width: 25px;
-      max-width: 32px;
-      height: 33%;
-      min-height: 42px;
-      max-height: 80px;
-      border: 3px solid #fff4e8;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #f8b8ce, #cd8eb4);
-      box-shadow: 0 3px 8px #412d5144;
-      transform: rotate(-8deg);
-    }
-
-    .sleep-mask::after {
+    .welcome-card::before {
       content: "✦";
-      position: absolute;
-      top: 27%;
-      left: 27%;
-      color: #fffaf1;
-      font-size: .75rem;
+      top: 16%;
+      left: 17%;
+      font-size: 2rem;
+      animation: sparkle 2.6s ease-in-out infinite alternate;
     }
 
-    .blanket {
-      position: absolute;
-      z-index: 4;
-      right: 7%;
-      bottom: 61px;
-      width: 67%;
-      height: 92px;
-      border-radius: 58% 42% 18px 20px;
-      background: linear-gradient(145deg, #a9a0db, #756fae);
-      box-shadow: inset 0 -11px #625d96, 0 5px 10px #382e5140;
+    .welcome-card::after {
+      content: "♥";
+      right: 17%;
+      bottom: 21%;
+      color: #e98fae;
+      font-size: 1.7rem;
+      animation: sparkle 2.2s ease-in-out .4s infinite alternate;
     }
 
-    .home:not(.running) .blanket {
-      animation: blanket-breathe 2.8s ease-in-out infinite;
+    .welcome-photo {
+      position: relative;
+      width: min(220px, 58vw);
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 8px solid #fff;
+      border-radius: 50%;
+      background: #e9dfd3;
+      box-shadow: 0 12px 28px #51446035;
+      animation: welcome-float 3s ease-in-out infinite;
     }
 
-    .blanket::after {
-      content: "";
-      position: absolute;
-      top: 19px;
-      left: 16%;
-      width: 70%;
-      height: 2px;
-      border-radius: 2px;
-      background: #d7d0f0a8;
-      transform: rotate(-4deg);
+    .welcome-photo .avatar-image {
+      border: 0;
+      object-position: center 34%;
+    }
+
+    .welcome-photo .fallback { font-size: 6rem; }
+
+    .welcome-caption {
+      margin: 0 0 4px;
+      color: #745a7d;
+      font-size: 1.05rem;
+      font-weight: 850;
     }
 
     .avatar-image {
@@ -301,52 +202,7 @@
       font-size: 4.5rem;
     }
 
-    .zzz {
-      position: absolute;
-      z-index: 5;
-      top: 4px;
-      left: 36%;
-      color: #fff5cd;
-      font-size: 1.7rem;
-      font-weight: 900;
-      animation: zzz-float 2.2s ease-in-out infinite;
-    }
-
-    .zzz-two { top: 35px; left: 30%; animation-delay: .6s; font-size: 1.25rem; }
-    .zzz-three { top: 55px; left: 44%; animation-delay: 1.1s; font-size: .95rem; }
-
-    .scare-mark {
-      position: absolute;
-      z-index: 7;
-      top: 2px;
-      left: 37%;
-      color: #ffda70;
-      font-size: 4.5rem;
-      font-weight: 1000;
-      opacity: 0;
-      transform: scale(.2) rotate(-12deg);
-    }
-
-    .home.scare .scare-mark {
-      animation: pop-mark .8s ease-out forwards;
-    }
-
-    .home.scare .home-avatar { animation: startled .5s ease-in-out 2; }
-    .home.running .home-avatar { animation: run-away .9s ease-in forwards; }
-    .home.running .zzz { opacity: 0; }
-    .home.running .dust { animation: dust-puff .8s ease-out infinite; }
-
-    .dust {
-      position: absolute;
-      z-index: 6;
-      bottom: 88px;
-      left: 25%;
-      opacity: 0;
-      font-size: 2rem;
-    }
-
-    .dust.dust-two { bottom: 66px; left: 18%; animation-delay: .18s !important; }
-
+    .home.activated .welcome-photo { animation: welcome-pop .42s ease-in both; }
     .buzzer {
       position: relative;
       min-width: min(340px, 90vw);
@@ -383,7 +239,7 @@
 
     .quiet-note {
       margin: 18px 0 0;
-      color: #e9dfea;
+      color: #65566d;
       font-size: .9rem;
     }
 
@@ -665,25 +521,9 @@
     }
 
     /* Bewegungen */
-    @keyframes twinkle { to { opacity: .58; } }
-    @keyframes bed-snooze { 50% { transform: translateY(-3px) rotate(.3deg); } }
-    @keyframes sleeping-breathe {
-      0%, 100% { transform: translate(-50%, -50%) rotate(-90deg) scale(1); }
-      50% { transform: translate(-50%, -50%) rotate(-90deg) scale(1.025); }
-    }
-    @keyframes blanket-breathe {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes zzz-float {
-      0% { opacity: 0; transform: translate(0, 10px) scale(.7); }
-      30% { opacity: 1; }
-      100% { opacity: 0; transform: translate(12px, -38px) scale(1.1); }
-    }
-    @keyframes pop-mark { 20% { opacity: 1; transform: scale(1.2) rotate(8deg); } 100% { opacity: 0; transform: scale(1) translateY(-15px); } }
-    @keyframes startled { 25% { transform: rotate(12deg) translateY(-8px); } 50% { transform: rotate(-12deg); } 75% { transform: rotate(8deg) translateY(-5px); } }
-    @keyframes run-away { to { transform: translateX(150vw) rotate(30deg); opacity: .2; } }
-    @keyframes dust-puff { 0% { opacity: 0; transform: scale(.5); } 45% { opacity: .7; } 100% { opacity: 0; transform: translate(-45px, -20px) scale(1.5); } }
+    @keyframes welcome-float { 50% { transform: translateY(-7px) rotate(2deg); } }
+    @keyframes welcome-pop { 45% { transform: scale(1.1) rotate(3deg); } }
+    @keyframes sparkle { to { opacity: .55; transform: scale(.8) rotate(16deg); } }
     @keyframes present { from { opacity: 0; transform: translateY(25px) scale(.6) rotate(-12deg); } to { opacity: 1; } }
     @keyframes steam { 50% { opacity: .35; transform: translateY(-12px) skewX(8deg); } }
     @keyframes glow { to { opacity: .6; transform: scale(1.2); } }
@@ -708,13 +548,7 @@
 
     @media (max-width: 520px) {
       .screen { padding: 76px 15px 25px; }
-      .moon { top: 8%; left: 7%; width: 56px; }
-      .bed { height: 215px; }
-      .home-avatar { width: 190px; height: 140px; bottom: 90px; left: 20%; }
-      .sleep-mask { top: 12%; left: 44%; width: 10%; height: 36%; }
-      .pillow { bottom: 108px; width: 105px; height: 57px; }
-      .mattress { bottom: 62px; height: 94px; }
-      .blanket { bottom: 60px; height: 83px; }
+      .welcome-card { min-height: 290px; border-radius: 30px; }
       .stage-area { height: 340px; border-radius: 26px; }
       .prop-letter { right: calc(50% - 132px); width: 108px; font-size: .73rem; }
       .prop-mug { right: calc(50% - 125px); font-size: 4rem; }
@@ -737,36 +571,21 @@
 
   <main>
     <section class="screen home" id="home" aria-labelledby="homeTitle">
-      <div class="night-sky" aria-hidden="true">
-        <div class="moon"></div>
-        <div class="stars"></div>
-      </div>
-
       <div class="home-content">
-        <p class="eyebrow">Für kleine und große Durchhänger</p>
-        <h1 id="homeTitle">Pssst … Heidi schläft</h1>
-        <p class="home-intro">Aber dieser kleine Delfin ist sofort für dich da.</p>
+        <p class="eyebrow">Ein kleines Hallo von Heidi</p>
+        <h1 id="homeTitle">Hallo Özlem!</h1>
+        <p class="home-intro">Wie schön, dass du da bist. Heidi hat eine Portion Gute-Laune-Magie für dich.</p>
 
-        <div class="bed" aria-label="Heidi, der Delfin, schläft gemütlich im Bett">
-          <div class="bed-frame"></div>
-          <div class="mattress"></div>
-          <div class="pillow"></div>
-          <div class="home-avatar">
-            <img class="avatar-image" src="./HEIDI.jpeg" alt="Heidi, der Delfin, schläft im Bett">
+        <div class="welcome-card" aria-label="Heidi begrüßt Özlem mit einem freundlichen Winken">
+          <div class="welcome-photo">
+            <img class="avatar-image" src="./HEIDI.jpeg" alt="Heidi, der Delfin, winkt zur Begrüßung">
             <div class="fallback" hidden aria-label="Niedlicher Ersatz-Delfin">🐬</div>
           </div>
-          <div class="blanket"></div>
-          <span class="sleep-mask" aria-hidden="true"></span>
-          <span class="zzz" aria-hidden="true">Z</span>
-          <span class="zzz zzz-two" aria-hidden="true">z</span>
-          <span class="zzz zzz-three" aria-hidden="true">z</span>
-          <span class="scare-mark" aria-hidden="true">!</span>
-          <span class="dust" aria-hidden="true">☁️</span>
-          <span class="dust dust-two" aria-hidden="true">☁️</span>
+          <p class="welcome-caption">Heidi schickt dir ein Winken! 👋</p>
         </div>
 
         <button class="buzzer" id="buzzer" type="button">Özlems Notfallknopf</button>
-        <p class="quiet-note">Ein Druck – und eine kleine Portion Gute-Laune-Magie ist unterwegs.</p>
+        <p class="quiet-note">Ein Druck, wenn du eine Extra-Portion Aufmunterung brauchst.</p>
       </div>
     </section>
 
@@ -800,7 +619,7 @@
 
         <div class="stage-controls">
           <button class="action-button" id="again" type="button">Noch eine Aufmunterung!</button>
-          <button class="action-button secondary" id="back" type="button">Zurück ins Bett</button>
+          <button class="action-button secondary" id="back" type="button">Zurück zu Hallo Özlem!</button>
         </div>
       </div>
     </section>
@@ -919,12 +738,11 @@
         playComfort();
       }
 
-      function wakeUp() {
+      function showFirstEncouragement() {
         buzzer.disabled = true;
-        home.classList.add("scare");
+        home.classList.add("activated");
         playAlarm();
 
-        window.setTimeout(() => home.classList.add("running"), 650);
         window.setTimeout(() => {
           home.classList.add("fade-out");
           window.setTimeout(() => {
@@ -933,16 +751,16 @@
             stage.classList.remove("fade-out");
             showEncouragement();
           }, 450);
-        }, 1450);
+        }, 350);
       }
 
-      function goBackToBed() {
+      function goBackToWelcome() {
         stage.classList.add("fade-out");
         window.setTimeout(() => {
           stage.hidden = true;
           stage.dataset.act = "";
           home.hidden = false;
-          home.classList.remove("fade-out", "scare", "running");
+          home.classList.remove("fade-out", "activated");
           buzzer.disabled = false;
         }, 450);
       }
@@ -954,9 +772,9 @@
         if (soundOn) tone(659.25, 0, .2, .04);
       });
 
-      buzzer.addEventListener("click", wakeUp);
+      buzzer.addEventListener("click", showFirstEncouragement);
       again.addEventListener("click", showEncouragement);
-      back.addEventListener("click", goBackToBed);
+      back.addEventListener("click", goBackToWelcome);
     })();
   </script>
 </body>
